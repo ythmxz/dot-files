@@ -1,5 +1,5 @@
 # Font Configuration
-font-family = monospace
+font-family = IosevkaTerm Nerd Font Mono
 font-size = 12
 font-feature = -calt, -liga, -dlig
 
@@ -44,6 +44,7 @@ keybind = shift+enter=text:\n
 
 # Rando stuff
 gtk-single-instance = true
+window-inherit-working-directory = false
 
 # Dank color generation
 theme = dankcolors
