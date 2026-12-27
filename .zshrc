@@ -40,19 +40,25 @@ bindkey '^n' history-search-forward
 
 # Aliases
 alias up='dms system update'
+alias upr='sudo dnf update --refresh'
+alias upa='app-manager --update-all'
+alias upf='flatpak update'
 
-alias ls='eza -F auto --group-directories-first'
-alias la='eza -F auto -a --group-directories-first'
-alias lt='eza -T -L 2 -F auto --group-directories-first'
-alias ll='eza -l -F auto -a --group-directories-first -h -b --total-size --time-style long-iso'
+alias ls='eza -F auto --group-directories-first -s ext'
+alias la='eza -F auto -a --group-directories-first -s ext'
+alias lt='eza -T -L 2 -F auto -a --group-directories-first -s ext'
+alias ll='eza -l -F auto --group-directories-first -s ext -b --total-size --no-user --no-time'
+alias lla='eza -l -F auto -a --group-directories-first -s ext -h -b --total-size --time-style long-iso --git --no-user'
 
 alias cat='bat'
 alias grep='rg'
 alias yless="jless --yaml"
 
 alias ff='fastfetch'
-alias ffa='fastfetch --config all.jsonc'
-alias ffw='fastfetch --watch'
+alias ffw='fastfetch -w'
+alias ffa='fastfetch -c all.jsonc'
+alias ffm='fastfetch -c .config/fastfetch/media.jsonc'
+alias ffpk='fastfetch -c .config/fastfetch/pokemon.jsonc'
 alias of='onefetch'
 
 alias -s c='$EDITOR'
@@ -89,7 +95,7 @@ alias -s mkv='vlc'
 # Shell integrations
 eval "$(zoxide init --cmd cd zsh)"
 
-# Transient prompt do Starship (colapsa prompts anteriores para 'λ' com as cores do starship.toml)
+# Starship transient prompt
 autoload -Uz add-zle-hook-widget
 _starship_transient_prompt() {
   local saved_prompt="$PROMPT"
@@ -97,12 +103,13 @@ _starship_transient_prompt() {
   PROMPT='%(?.%F{magenta}λ%f .%F{red}λ%f )'
   RPROMPT=''
   zle .reset-prompt
+  zle -R
   PROMPT="$saved_prompt"
   RPROMPT="$saved_rprompt"
 }
 add-zle-hook-widget zle-line-finish _starship_transient_prompt
 
-# Yazi shell wrapper (muda o diretório atual ao sair com 'q'; 'Q' sai sem mudar)
+# Yazi
 function y() {
   local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd
   command yazi "$@" --cwd-file="$tmp"
@@ -112,7 +119,7 @@ function y() {
   rm -f -- "$tmp"
 }
 
-# Python virtual environment hook (suporta subdiretórios do projeto e não conflita com zoxide)
+# Python venv
 autoload -Uz add-zsh-hook
 _auto_venv() {
   local dir="$PWD"
@@ -143,11 +150,12 @@ _auto_venv
 # Environment
 export EDITOR="hx"
 export VISUAL="hx"
+export DMS_PRIVESC="sudo"
 
-# PATH (sem entradas duplicadas)
+# PATH
 typeset -U path
 path=(
-  "$HOME/.local/bin"      # Antigravity CLI (agy), binários do usuário
+  "$HOME/.local/bin"
   "$HOME/.local/scripts"
   "$HOME/.cargo/bin"
   $path
@@ -156,9 +164,22 @@ path=(
 # GodotHub / GOLEM
 [[ -d "$HOME/.local/share/Ryko.GodotHub/bin" ]] && path=("$HOME/.local/share/Ryko.GodotHub/bin" $path)
 
-# butler (gerenciado pelo app oficial do itch.io)
+# itch.io butler
 if [[ -r "$HOME/.config/itch/broth/butler/.chosen-version" ]]; then
   _butler_dir="$HOME/.config/itch/broth/butler/versions/$(<"$HOME/.config/itch/broth/butler/.chosen-version")"
   [[ -d "$_butler_dir" ]] && path=("$_butler_dir" $path)
   unset _butler_dir
+fi
+
+# fastfetch
+if [[ -o interactive && -t 1 ]] && command -v fastfetch &>/dev/null; then
+  fastfetch
+  _clear_initial_fastfetch() {
+    add-zsh-hook -d preexec _clear_initial_fastfetch
+    unset -f _clear_initial_fastfetch
+    printf '\033[H\033[2J\033[3J'
+    print -Pn '%F{magenta}λ%f '
+    print -r -- "$1"
+  }
+  add-zsh-hook preexec _clear_initial_fastfetch
 fi
