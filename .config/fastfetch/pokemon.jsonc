@@ -1,0 +1,113 @@
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/master/doc/json_schema.json",
+  "logo": {
+    "type": "command-raw",
+    "source": "pokeget random --hide-name",
+    "padding": {
+      "top": 2,
+      "right": 2
+    }
+  },
+  "display": {
+      "separator": "  →  ",
+      "key" : {
+        "type": "both-1",
+        "width": 12
+      }
+  },
+  "modules": [
+    {
+      "type": "title",
+      "format": "{#bold_bright_blue}{user-name}{#} at {#bold_bright_blue}{host-name}{#}"
+    },
+    "break",
+    {
+      "type": "cpu",
+      "key": "cpu ",
+      "keyColor": "light_blue",
+      "format": "{name} {?cores-logical}{#light_blue}({cores-logical}){#}{?}"
+    },
+    {
+      "type": "gpu",
+      "key": "gpu ",
+      "keyColor": "light_blue",
+      "format": "{name}"
+    },
+    {
+      "type": "memory",
+      "key": "ram ",
+      "keyColor": "light_blue",
+      "format": "{used} {#light_blue}of{#} {total}"
+    },
+    {
+      "type": "disk",
+      "key": "disk",
+      "keyColor": "light_blue",
+      "folders": "/",
+      "format": "{size-used} {#light_blue}of{#} {size-total}"
+    },
+    "break",
+    {
+      "type": "os",
+      "key": "os  ",
+      "keyColor": "blue",
+      "format": "{name} {version-id}"
+    },
+    {
+      "type": "kernel",
+      "key": "ker ",
+      "keyColor": "blue",
+      "format": "{release}"
+    },
+    {
+      "type": "wm",
+      "key": "wm  ",
+      "keyColor": "blue",
+      "format": "{pretty-name} {version} {?protocol-name}{#blue}({protocol-name}){#}{?}"
+    },
+    {
+      "type": "packages",
+      "key": "pkgs",
+      "keyColor": "blue",
+      "format": "{all} {#blue}{?appimage}({appimage} ) {?}{?flatpak-all}({flatpak-all} 󰆦){?}{#}"
+    },
+    {
+      "type": "shell",
+      "key": "sh  ",
+      "keyColor": "blue",
+      "format": "{pretty-name} {version}"
+    },
+    {
+      "type": "terminal",
+      "key": "term",
+      "keyColor": "blue",
+      "format": "{pretty-name} {version}"
+    },
+    "break",
+    {
+      "type": "disk",
+      "key": "age ",
+      "keyColor": "dim_blue",
+      "keyIcon": "󰮢",
+      "folders": "/",
+      "format": "{days} days {#dim_blue}({create-time:10}){#}"
+    },
+    {
+      "type": "uptime",
+      "key": "up  ",
+      "keyColor": "dim_blue",
+      "format": "{formatted}"
+    },
+    {
+      "type": "localip",
+      "key": "ip  ",
+      "keyColor": "dim_blue",
+      "format": "{ipv4}"
+    },
+    "break",
+    {
+      "type":"custom",
+      "format": "{#yellow}󰮯 {#magenta}󰊠 {#cyan}󰊠 {#blue}󰊠 {#green}󰊠 {#red}󰊠 {#light_black}󰊠 {#white}󰊠{#}"
+    }
+  ]
+}

@@ -8,14 +8,15 @@
       "2": "dim_magenta"
     },
     "padding": {
-      "top": 2
+      "top": 2,
+      "right": 2
     }
   },
   "display": {
       "separator": "  →  ",
       "key" : {
-        "type": "both-2",
-        "width": 13
+        "type": "both-1",
+        "width": 12
       }
   },
   "modules": [
@@ -28,7 +29,7 @@
       "type": "cpu",
       "key": "cpu ",
       "keyColor": "light_blue",
-      "format": "{name} {#light_blue}({cores-logical}){#}"
+      "format": "{name} {?cores-logical}{#light_blue}({cores-logical}){#}{?}"
     },
     {
       "type": "gpu",
@@ -66,13 +67,13 @@
       "type": "wm",
       "key": "wm  ",
       "keyColor": "blue",
-      "format": "{pretty-name} {version} {#blue}({protocol-name}){#}"
+      "format": "{pretty-name} {version} {?protocol-name}{#blue}({protocol-name}){#}{?}"
     },
     {
       "type": "packages",
       "key": "pkgs",
       "keyColor": "blue",
-      "format": "{all} {#blue}{?flatpak-all}({flatpak-all} Flatpaks){?}{#}"
+      "format": "{all} {#blue}{?appimage}({appimage} ) {?}{?flatpak-all}({flatpak-all} 󰆦){?}{#}"
     },
     {
       "type": "shell",
