@@ -1,70 +1,120 @@
-config-notification {
-    disable-failed
-}
-
-gestures {
-    hot-corners {
-        off
+input {
+    keyboard {
+        xkb {
+            layout "us,br"
+            variant ",abnt2"
+            options "grp:alt_shift_toggle"
+        }
+        numlock
     }
+    touchpad {
+        tap
+        natural-scroll
+        accel-speed 0.0
+        accel-profile "adaptive"
+        disabled-on-external-mouse
+    }
+    mouse {
+        accel-speed 0.0
+        accel-profile "adaptive"
+    }
+    // warp-mouse-to-focus mode="center-xy"
+    // focus-follows-mouse max-scroll-amount="0%"
+    // workspace-auto-back-and-forth
 }
-
+output "HDMI-A-2" {
+    mode "1920x1080@100.000"
+    scale 1
+    position x=0 y=0
+    focus-at-startup
+}
+output "eDP-1" {
+    mode "1920x1080@60.000"
+    scale 1
+    position x=0 y=0
+    focus-at-startup
+}
 layout {
+    gaps 8
+    always-center-single-column
     background-color "transparent"
-
-    center-focused-column "never"
-
+    // fullscreen-backdrop-color "transparent"
     preset-column-widths {
         proportion 0.33333
         proportion 0.5
         proportion 0.66667
     }
-
     default-column-width { proportion 0.5; }
-
+    preset-window-heights {
+        proportion 0.33333
+        proportion 0.5
+        proportion 0.66667
+    }
+    focus-ring {
+        width 2
+    }
     tab-indicator {
+        place-within-column
         gap 4
         position "bottom"
-        place-within-column
+        gaps-between-tabs 2
     }
 }
-
-layer-rule {
-    match namespace="^quickshell$"
-    place-within-backdrop true
+prefer-no-csd
+screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
+environment {
+    XDG_CURRENT_DESKTOP "niri"
+    XDG_MENU_PREFIX "plasma-"
+    ELECTRON_OZONE_PLATFORM_HINT "auto"
+    TERMINAL "ghostty"
+    QT_QPA_PLATFORM "wayland"
+    QT_QPA_PLATFORMTHEME "qt6ct"
+    QT_QPA_PLATFORMTHEME_QT6 "qt6ct"
+    GTK_IM_MODULE "simple"
+    DMS_PRIVESC "sudo"
 }
-
+cursor {
+    xcursor-size 24
+}
 overview {
     workspace-shadow {
         off
     }
 }
-
-environment {
-  XDG_CURRENT_DESKTOP "niri"
-  GTK_IM_MODULE "simple"
-}
-
 hotkey-overlay {
     skip-at-startup
 }
-
-prefer-no-csd
-
-screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
-
+config-notification {
+    disable-failed
+}
+blur {
+    passes 3
+    offset 3.0
+    noise 0.02
+    saturation 1.5
+}
+layer-rule {
+    match namespace="^quickshell$"
+    place-within-backdrop true
+}
+gestures {
+    hot-corners {
+        off
+    }
+}
+recent-windows {
+    binds {
+        Alt+Tab              { next-window     scope="output"; }
+        Alt+Shift+Tab        { previous-window scope="output"; }
+        Alt+grave            { next-window     filter="app-id"; }
+        Alt+Apostrophe       { next-window     filter="app-id"; }
+        Alt+Shift+grave      { previous-window filter="app-id"; }
+        Alt+Shift+Apostrophe { previous-window filter="app-id"; }
+    }
+}
 debug {
     honor-xdg-activation-with-invalid-serial
 }
-
-recent-windows {
-    binds {
-        Alt+Tab         { next-window scope="output"; }
-        Alt+Shift+Tab   { previous-window scope="output"; }
-        Alt+grave       { next-window filter="app-id"; }
-        Alt+Shift+grave { previous-window filter="app-id"; }
-    }
-}
-
 include optional=true "dms/colors.kdl"
 include optional=true "dms/layout.kdl"
 include optional=true "dms/alttab.kdl"

@@ -1,0 +1,77 @@
+// DMS Window Rules - Managed by Dux Modular Shell
+// Do not edit manually - changes may be overwritten
+
+// @id=wr_1798077857826970097 @name=Square Windows
+window-rule {
+    geometry-corner-radius 0
+}
+
+// @id=wr_1798404825535867419 @name=Transparent Inactive Windows
+window-rule {
+    match is-focused=false
+    opacity 0.85
+}
+
+// @id=wr_1798098638963934390 @name=Transparent Windows
+window-rule {
+    match app-id="^dev.zed.Zed$"
+    match app-id="^discord$" title="Discord$"
+    opacity 0.85
+}
+
+// @id=dms-floating-windows @name=Floating Windows
+window-rule {
+    match app-id="^(dev\\.duxlabs\\.shell|com\\.danklinux\\.dms)$"
+    match app-id="^dev.zed.Zed$" title="Settings$"
+    match app-id="^md.obsidian.Obsidian$" title="^Settings"
+    match app-id="^md.obsidian.Obsidian$" title="^Community"
+    match app-id="^steam$"
+    match app-id="^org.gnome.Snapshot$"
+    match app-id="^com.github.AppManager$"
+    match app-id="^org.qbittorrent.qBittorrent$"
+    match app-id="^timeshift-gtk$"
+    match app-id="^org.kde.kdeconnect.app$"
+    match app-id="zen" title="Library"
+    match app-id="org.mozilla.firefox" title="Library"
+    open-floating true
+}
+
+// @id=wr_1794760003320038224 @name=Maximized Windows
+window-rule {
+    match app-id="^zen$" title="Zen Browser$"
+    match app-id="^steam$" title="^Steam$"
+    match app-id="^discord$" title="Discord$"
+    match app-id="^org.mozilla.firefox$" title="Mozilla"
+    match app-id="^dev.duxlabs.edit$"
+    match app-id="^Ryko.GodotHub$"
+    match app-id="^Godot$"
+    match app-id="^com.obsproject.Studio$"
+    match app-id="^vlc$"
+    match app-id="^libreoffice-"
+    match app-id="^md.obsidian.Obsidian$"
+    match app-id="^dev.zed.Zed$"
+    open-maximized true
+}
+
+// @id=wr_1795031738256181967 @name=Bottom Right Floating Windows
+window-rule {
+    match app-id="^zen$" title="^Picture-in-Picture$"
+    match app-id="^steam$" title="^notificationtoasts_\\d+_desktop$"
+    match app-id="^steam$" title="^Friends List$"
+    open-floating true
+    open-focused false
+    default-floating-position x=8 y=8 relative-to="bottom-right"
+}
+
+// @id=wr_1798143028477083245 @name=Steam Friends List Size
+window-rule {
+    match app-id="^steam$" title="^Friends List$"
+    default-column-width { fixed 226; }
+    default-window-height { fixed 400; }
+}
+
+// @id=dms-window-opaque @name=DMS Window Opaque
+window-rule {
+    match app-id="^(dev\\.duxlabs\\.shell|com\\.danklinux\\.dms)$"
+    opacity 1.00
+}
