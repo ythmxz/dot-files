@@ -1,6 +1,13 @@
 // DMS Window Rules - Managed by Dux Modular Shell
 // Do not edit manually - changes may be overwritten
 
+// @id=wr_1798423111965095866 @name=Blur
+window-rule {
+    background-effect {
+        blur true
+    }
+}
+
 // @id=wr_1798077857826970097 @name=Square Windows
 window-rule {
     geometry-corner-radius 0
