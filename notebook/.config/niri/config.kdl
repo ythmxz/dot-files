@@ -22,12 +22,6 @@ input {
     // focus-follows-mouse max-scroll-amount="0%"
     // workspace-auto-back-and-forth
 }
-output "HDMI-A-2" {
-    mode "1920x1080@100.000"
-    scale 1
-    position x=0 y=0
-    focus-at-startup
-}
 output "eDP-1" {
     mode "1920x1080@60.000"
     scale 1
@@ -67,7 +61,7 @@ environment {
     XDG_MENU_PREFIX "plasma-"
     ELECTRON_OZONE_PLATFORM_HINT "auto"
     TERMINAL "ghostty"
-    QT_QPA_PLATFORM "wayland"
+    QT_QPA_PLATFORM "wayland;xcb"
     QT_QPA_PLATFORMTHEME "qt6ct"
     QT_QPA_PLATFORMTHEME_QT6 "qt6ct"
     GTK_IM_MODULE "simple"

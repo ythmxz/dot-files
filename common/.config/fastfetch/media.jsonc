@@ -9,7 +9,7 @@
     },
     "chafa": {
       "fgOnly": true,
-      "symbols": "ascii",
+      "symbols": "ascii"
     }
   },
   "display": {

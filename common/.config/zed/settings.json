@@ -8,7 +8,7 @@
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
   "terminal": {
-    "font_family": "Maple Mono NF"
+    "font_family": "IosevkaTerm NFM"
   },
   "proxy": "",
   "git_panel": {
@@ -37,10 +37,10 @@
     "enabled": true
   },
   "markdown_preview": {
-    "code_font_family": "Maple Mono NF"
+    "code_font_family": "Iosevka NFM"
   },
-  "ui_font_family": "Maple Mono NF",
-  "buffer_font_family": "Maple Mono NF",
+  "ui_font_family": "Iosevka NFM",
+  "buffer_font_family": "Iosevka NFM",
   "session": {
     "trust_all_worktrees": true
   },

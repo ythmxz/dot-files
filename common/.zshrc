@@ -7,13 +7,10 @@ ZINIT_HOME="${XDG_DATA_HOME:-${HOME}/.local/share}/zinit/zinit.git"
 [ ! -d "$ZINIT_HOME/.git" ] && git clone https://github.com/zdharma-continuum/zinit.git "$ZINIT_HOME"
 source "${ZINIT_HOME}/zinit.zsh"
 
-# Plugins
-zinit light zsh-users/zsh-syntax-highlighting
+# Completions (antes do compinit)
 zinit light zsh-users/zsh-completions
-zinit light zsh-users/zsh-autosuggestions
-
-# Completions
 autoload -U compinit && compinit
+zinit cdreplay -q
 
 zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'
 zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
@@ -57,8 +54,8 @@ alias yless="jless --yaml"
 alias ff='fastfetch'
 alias ffw='fastfetch -w'
 alias ffa='fastfetch -c all.jsonc'
-alias ffm='fastfetch -c .config/fastfetch/media.jsonc'
-alias ffpk='fastfetch -c .config/fastfetch/pokemon.jsonc'
+alias ffm='fastfetch -c ~/.config/fastfetch/media.jsonc'
+alias ffpk='fastfetch -c ~/.config/fastfetch/pokemon.jsonc'
 alias of='onefetch'
 
 alias -s c='$EDITOR'
@@ -164,12 +161,19 @@ path=(
 # GodotHub / GOLEM
 [[ -d "$HOME/.local/share/Ryko.GodotHub/bin" ]] && path=("$HOME/.local/share/Ryko.GodotHub/bin" $path)
 
+# Spicetify CLI
+[[ -d "$HOME/.spicetify" ]] && path=("$HOME/.spicetify" $path)
+
 # itch.io butler
 if [[ -r "$HOME/.config/itch/broth/butler/.chosen-version" ]]; then
   _butler_dir="$HOME/.config/itch/broth/butler/versions/$(<"$HOME/.config/itch/broth/butler/.chosen-version")"
   [[ -d "$_butler_dir" ]] && path=("$_butler_dir" $path)
   unset _butler_dir
 fi
+
+# Plugins finais (após compinit, bindkeys e widgets ZLE)
+zinit light zsh-users/zsh-autosuggestions
+zinit light zsh-users/zsh-syntax-highlighting
 
 # fastfetch
 if [[ -o interactive && -t 1 ]] && command -v fastfetch &>/dev/null; then

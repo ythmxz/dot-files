@@ -40,7 +40,7 @@ cd ~/DotFiles
 stow --no-folding -D common pc
 
 # move mantendo exatamente o mesmo caminho relativo
-mkdir -p pc/.config/niri notebook/,config/niri
+mkdir -p pc/.config/niri notebook/.config/niri
 git mv common/.config/niri/config.kdl pc/.config/niri/config.kdl
 cp pc/.config/niri/config.kdl notebook/.config/niri/config.kdl
 
