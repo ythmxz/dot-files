@@ -1,0 +1,2 @@
+# Arquivos específicos do PC vão aqui (ex.: pc/.config/...)
+^/README\.md$
