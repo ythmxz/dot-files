@@ -9,7 +9,7 @@ window-decoration = false
 window-padding-x = 12
 window-padding-y = 12
 background-opacity = 0.85
-background-blur-radius = 42
+background-blur = 42
 
 # Cursor Configuration
 cursor-style = block
@@ -17,7 +17,7 @@ cursor-style-blink = true
 
 # Terminal features
 mouse-hide-while-typing = true
-copy-on-select = false
+copy-on-select = none
 confirm-close-surface = false
 
 # Disable in-app Ghostty toast notifications
