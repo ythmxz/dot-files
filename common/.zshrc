@@ -55,7 +55,6 @@ alias ff='fastfetch'
 alias ffw='fastfetch -w'
 alias ffa='fastfetch -c all.jsonc'
 alias ffm='fastfetch -c ~/.config/fastfetch/media.jsonc'
-alias ffpk='fastfetch -c ~/.config/fastfetch/pokemon.jsonc'
 alias of='onefetch'
 
 alias -s c='$EDITOR'
